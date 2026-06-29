@@ -1,0 +1,63 @@
+/* استخدام الخصائص المخصصة (Custom Properties / CSS Variables) */
+:root {
+    --main-color: #8e44ad;
+    --hover-color: #2ecc71;
+    --text-color: #333;
+}
+
+body {
+    background-color: #f5f6fa;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 40px;
+}
+
+/* تأثير حركة الـ Animation عند فتح الصفحة للعنصر الرئيسي */
+.animated-title {
+    text-align: center;
+    color: var(--main-color);
+    animation: fadeInDown 1.5s ease-out;
+}
+
+/* تعريف الـ Animation */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* تنسيق الحاوية الأساسية للمشاريع */
+.portfolio-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+/* تطبيق الـ Transition والـ Transform على كروت العمل عند الـ Hover */
+.project-card {
+    background-color: white;
+    width: 200px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    border-top: 5px solid var(--main-color);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    
+    /* تجهيز العناصر لتقبل الحركة بسلاسة */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* التأثير التفاعلي عند تمرير الفأرة (Hover) */
+.project-card:hover {
+    border-color: var(--hover-color);
+    /* تحريك الكرت للأعلى وتكبيره قليلاً باستخدام Transform */
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
